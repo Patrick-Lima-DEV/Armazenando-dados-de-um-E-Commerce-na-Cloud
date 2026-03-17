@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio | CloudBlog{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Blog na Nuvem com Azure</h1>
+    <p>Publicacoes simples para demonstrar deploy em App Service e Container Apps.</p>
+    <a class="btn" href="{{ url_for('create_post') }}">Criar primeiro post</a>
+</section>
+
+<section class="posts-grid">
+    {% if posts %}
+        {% for post in posts %}
+            <article class="post-card">
+                <h2>{{ post.title }}</h2>
+                <p class="meta">{{ post.created_at.strftime('%d/%m/%Y %H:%M') }}</p>
+                <p>{{ post.content }}</p>
+            </article>
+        {% endfor %}
+    {% else %}
+        <article class="empty-state">
+            <h2>Nenhum post publicado</h2>
+            <p>Crie o primeiro conteudo para validar o fluxo completo da aplicacao.</p>
+        </article>
+    {% endif %}
+</section>
+{% endblock %}
